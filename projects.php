@@ -91,7 +91,7 @@ include __DIR__ . '/includes/header.php';
   <article class="card project-card">
     <div class="project-top">
       <span class="badge <?= $statusBadge[$p['status']] ?>"><?= ucfirst($p['status']) ?></span>
-      <?php if ((int) $p['pm_user_id'] === (int) $u['id']): ?><span class="badge badge-ai">Proyek saya</span><?php endif; ?>
+      <?php if ((int) $p['pm_user_id'] === (int) $u['id']): ?><span class="badge badge-info">Proyek saya</span><?php endif; ?>
     </div>
     <h3><?= h($p['name']) ?></h3>
     <div class="muted small"><?= h($p['client'] ?: '—') ?></div>

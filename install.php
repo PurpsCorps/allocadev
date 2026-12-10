@@ -168,7 +168,7 @@ function seed(PDO $pdo): void
 </head>
 <body class="auth-body">
 <div class="auth-card">
-  <div class="brand brand-dark"><div class="brand-mark">AD</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Instalasi database</div></div></div>
+  <div class="brand brand-dark"><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Instalasi database</div></div></div>
   <?php if ($message): ?><div class="flash flash-<?= $done ? 'success' : 'error' ?>"><?= h($message) ?></div><?php endif; ?>
   <?php if ($done): ?>
     <div class="flash flash-success">Database <b><?= h(DB_NAME) ?></b> berhasil dibuat beserta data awal.</div>

@@ -86,7 +86,7 @@ include __DIR__ . '/includes/header.php';
 
 <section class="ai-box">
   <div class="ai-head">
-    <span class="ai-label"><?= icon('sparkle') ?>Ringkasan AI (Saran)</span>
+    <span class="ai-label">Ringkasan AI (Saran)</span>
     <span class="ai-meta">
       <?= $summary['source'] === 'llm' ? 'Dihasilkan LLM' : 'Ringkasan template (fallback)' ?> ·
       Diperbarui <?= h(tgl_jam($summary['created_at'])) ?>
@@ -157,7 +157,7 @@ include __DIR__ . '/includes/header.php';
       <tbody>
       <?php foreach ($rows as $r): ?>
         <tr>
-          <td><div class="person"><div class="avatar sm"><?= h(initials($r['name'])) ?></div><div><b><?= h($r['name']) ?></b><div class="muted small"><?= h($r['position']) ?></div></div></div></td>
+          <td><div class="person"><div><b><?= h($r['name']) ?></b><div class="muted small"><?= h($r['position']) ?></div></div></div></td>
           <td><div class="tags"><?php foreach (array_slice($skillsMap[$r['id']] ?? [], 0, 3) as $s): ?><span class="tag"><?= h($s) ?></span><?php endforeach; ?><?php if (count($skillsMap[$r['id']] ?? []) > 3): ?><span class="tag tag-more">+<?= count($skillsMap[$r['id']]) - 3 ?></span><?php endif; ?></div></td>
           <td class="small"><?= h(implode(', ', $engineerProjects[$r['id']] ?? ['—'])) ?></td>
           <td class="num"><b><?= jam($r['total']) ?></b><span class="muted">/<?= jam($th) ?></span></td>
@@ -173,13 +173,13 @@ include __DIR__ . '/includes/header.php';
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const TH = <?= json_encode($th) ?>;
-const palette = ['#2563EB', '#7C3AED', '#0891B2', '#16A34A', '#D97706', '#DB2777', '#4F46E5', '#65A30D'];
+const palette = ['#1F3A5F', '#4E79A7', '#8CB4D8', '#59A14F', '#B07AA1', '#9C755F', '#BAB0AC', '#76B7B2'];
 const labels = <?= json_encode($labels, JSON_UNESCAPED_UNICODE) ?>;
-const ds = <?= json_encode($datasets, JSON_UNESCAPED_UNICODE) ?>.map((d, i) => ({...d, type: 'bar', backgroundColor: palette[i % palette.length], borderRadius: 3, stack: 'jam'}));
-ds.push({type: 'line', label: 'Ambang batas', data: labels.map(() => TH), borderColor: '#DC2626', borderDash: [6, 4], pointRadius: 0, borderWidth: 2});
+const ds = <?= json_encode($datasets, JSON_UNESCAPED_UNICODE) ?>.map((d, i) => ({...d, type: 'bar', backgroundColor: palette[i % palette.length], stack: 'jam'}));
+ds.push({type: 'line', label: 'Ambang batas', data: labels.map(() => TH), borderColor: '#C0392B', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5});
 if (window.Chart) {
-  Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-  Chart.defaults.color = '#475569';
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.color = '#6E7076'; Chart.defaults.borderColor = '#E3E3DE';
   new Chart(document.getElementById('chartWorkload'), {
     data: {labels, datasets: ds},
     options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12}}, tooltip: {mode: 'index', intersect: false}},
@@ -188,9 +188,9 @@ if (window.Chart) {
   const tr = <?= json_encode($trend, JSON_UNESCAPED_UNICODE) ?>;
   new Chart(document.getElementById('chartTrend'), {
     data: {labels: tr.labels, datasets: [
-      {type: 'bar', label: 'Overbooked', data: tr.over, backgroundColor: '#DC2626', borderRadius: 3, yAxisID: 'y'},
-      {type: 'bar', label: 'Idle', data: tr.idle, backgroundColor: '#0284C7', borderRadius: 3, yAxisID: 'y'},
-      {type: 'line', label: 'Rata-rata utilisasi (%)', data: tr.avg, borderColor: '#16A34A', backgroundColor: '#16A34A', tension: .3, yAxisID: 'y1'}
+      {type: 'bar', label: 'Overbooked', data: tr.over, backgroundColor: '#C0392B', yAxisID: 'y'},
+      {type: 'bar', label: 'Idle', data: tr.idle, backgroundColor: '#4E79A7', yAxisID: 'y'},
+      {type: 'line', label: 'Rata-rata utilisasi (%)', data: tr.avg, borderColor: '#17181A', backgroundColor: '#17181A', borderWidth: 1.5, pointRadius: 2, tension: .2, yAxisID: 'y1'}
     ]},
     options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12}}},
       scales: {y: {beginAtZero: true, ticks: {precision: 0}, title: {display: true, text: 'Jumlah engineer'}}, y1: {position: 'right', beginAtZero: true, max: 120, grid: {drawOnChartArea: false}, title: {display: true, text: '%'}}}}

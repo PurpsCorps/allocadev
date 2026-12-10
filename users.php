@@ -101,7 +101,7 @@ include __DIR__ . '/includes/header.php';
     <tbody>
     <?php foreach ($users as $x): ?>
       <tr class="<?= $x['is_active'] ? '' : 'row-muted' ?>">
-        <td><div class="person"><div class="avatar sm"><?= h(initials($x['name'])) ?></div><b><?= h($x['name']) ?></b></div></td>
+        <td><div class="person"><b><?= h($x['name']) ?></b></div></td>
         <td class="small"><?= h($x['email']) ?></td>
         <td><span class="role-badge role-<?= h($x['role']) ?>"><?= h(ROLE_LABELS[$x['role']]) ?></span></td>
         <td class="small"><?= h($x['engineer_name'] ?? '—') ?></td>

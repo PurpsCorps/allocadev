@@ -13,17 +13,17 @@ if ($u && in_array($u['role'], ['pm', 'admin', 'manajemen'], true)) {
 <title><?= h($pageTitle ?? 'Dashboard') ?> · <?= APP_NAME ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="dashboard.php">
-      <div class="brand-mark">AD</div>
+      
       <div>
         <div class="brand-name"><?= APP_NAME ?></div>
-        <div class="brand-sub">Alokasi Multi-Proyek</div>
+        <div class="brand-sub">alokasi multi-proyek</div>
       </div>
     </a>
     <nav class="nav">
@@ -44,12 +44,12 @@ if ($u && in_array($u['role'], ['pm', 'admin', 'manajemen'], true)) {
       <h1 class="page-title"><?= h($pageTitle ?? '') ?></h1>
       <?php if ($u): ?>
       <div class="user-chip">
-        <div class="avatar"><?= h(initials($u['name'])) ?></div>
+        
         <div class="user-meta">
           <div class="user-name"><?= h($u['name']) ?></div>
           <span class="role-badge role-<?= h($u['role']) ?>"><?= h(ROLE_LABELS[$u['role']]) ?></span>
         </div>
-        <a href="logout.php" class="btn btn-ghost btn-icon" title="Keluar"><?= icon('logout') ?></a>
+        <a href="logout.php" class="btn btn-secondary btn-sm">Keluar</a>
       </div>
       <?php endif; ?>
     </header>

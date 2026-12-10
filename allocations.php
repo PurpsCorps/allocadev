@@ -161,7 +161,7 @@ include __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <?php if (!$myProjects): ?>
-  <div class="card empty-state"><div class="empty-icon"><?= icon('folder') ?></div><h2>Belum ada proyek aktif</h2><p>Buat proyek terlebih dahulu sebelum menyusun alokasi.</p><a class="btn btn-primary" href="projects.php">Kelola proyek</a></div>
+  <div class="card empty-state"><h2>Belum ada proyek aktif</h2><p>Buat proyek terlebih dahulu sebelum menyusun alokasi.</p><a class="btn btn-primary" href="projects.php">Kelola proyek</a></div>
 <?php else: ?>
 <div class="split">
   <section class="card">
@@ -227,7 +227,7 @@ include __DIR__ . '/includes/header.php';
 
   <aside class="card ai-panel">
     <div class="card-head">
-      <h2><span class="ai-label"><?= icon('sparkle') ?>Rekomendasi Top-3 Engineer</span></h2>
+      <h2><span class="ai-label">Rekomendasi Top-3 Engineer</span></h2>
     </div>
     <p class="muted small">Skor = 70% kecocokan skill + 30% sisa kapasitas. Engineer yang akan overbooked otomatis dikeluarkan. Keputusan tetap di tangan Anda.</p>
     <div id="recList" class="rec-list"><div class="muted">Memuat rekomendasi…</div></div>
@@ -328,11 +328,11 @@ include __DIR__ . '/includes/header.php';
         const pctAfter = it.after / TH * 100;
         const [k] = status(pctAfter);
         return `<div class="rec-card">
-          <div class="rec-rank">#${i + 1}</div>
+          <div class="rec-rank">0${i + 1}</div>
           <div class="rec-body">
             <div class="rec-top"><b>${esc(it.name)}</b><span class="score">${fmt(it.score)}</span></div>
             <div class="muted small">${esc(it.position || '')}</div>
-            <div class="rec-badges"><span class="badge badge-ai">Skill ${it.skill_match}%</span>
+            <div class="rec-badges"><span class="rec-match">skill ${it.skill_match}%</span>
               ${it.matched_skills.map(s => `<span class="tag">${esc(s)}</span>`).join('')}
               ${it.missing_skills.map(s => `<span class="tag tag-missing" title="Tidak dimiliki">${esc(s)}</span>`).join('')}</div>
             <div class="rec-cap"><span>Sisa jam: <b>${fmt(it.remaining)}</b></span><span>Setelah: ${fmt(it.after)}/${fmt(TH)}</span></div>

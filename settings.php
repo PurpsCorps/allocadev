@@ -49,10 +49,10 @@ include __DIR__ . '/includes/header.php';
   </section>
 
   <section class="card">
-    <div class="card-head"><h2><span class="ai-label"><?= icon('sparkle') ?>Layanan AI</span></h2></div>
+    <div class="card-head"><h2><span class="ai-label">Layanan AI</span></h2></div>
     <dl class="meta">
       <div><dt>AI-01 Rekomendasi Top-3</dt><dd><span class="badge badge-optimal">Aktif</span> Service ranking internal (tanpa biaya token)</dd></div>
-      <div><dt>AI-02 Ringkasan naratif</dt><dd><?= $aiReady ? '<span class="badge badge-ai">LLM aktif</span> Model ' . h(AI_MODEL) : '<span class="badge badge-near">Mode template</span> API key belum diisi' ?></dd></div>
+      <div><dt>AI-02 Ringkasan naratif</dt><dd><?= $aiReady ? '<span class="badge badge-info">LLM aktif</span> Model ' . h(AI_MODEL) : '<span class="badge badge-near">Mode template</span> API key belum diisi' ?></dd></div>
       <div><dt>Cache ringkasan</dt><dd><?= (int) $cache['n'] ?> entri (<?= (int) $cache['llm'] ?> dari LLM) · terakhir <?= h(tgl_jam($cache['last'])) ?></dd></div>
     </dl>
     <?php if (!$aiReady): ?>

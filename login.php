@@ -34,26 +34,18 @@ $demo = [
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk · <?= APP_NAME ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="auth-body">
-<div class="auth-wrap">
-  <section class="auth-hero">
-    <div class="brand"><div class="brand-mark">AD</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Alokasi Multi-Proyek</div></div></div>
-    <h1>Satu tempat untuk alokasi developer lintas proyek.</h1>
-    <p>Cegah developer overbooked dan bentrok penugasan antar-PM dengan pencatatan jam kerja terpusat, peringatan threshold, serta rekomendasi engineer berbasis AI.</p>
-    <ul class="hero-points">
-      <li><span class="dot dot-over"></span>Peringatan dini saat alokasi melewati 40 jam/minggu</li>
-      <li><span class="dot dot-ai"></span>Rekomendasi Top-3 engineer &amp; ringkasan naratif AI</li>
-      <li><span class="dot dot-optimal"></span>Dashboard utilisasi untuk PM, Admin/HR, Engineer, Manajemen</li>
-    </ul>
-    <div class="hero-foot">Proyek UAS Manajemen Proyek Sistem Informasi · Kelompok 4 SIBIL 5B · Universitas Sriwijaya</div>
-  </section>
+<main class="auth">
+  <div class="auth-head">
+    <div class="brand-name"><?= APP_NAME ?></div>
+    <p>Alokasi jam kerja developer lintas proyek.</p>
+  </div>
 
   <section class="auth-card">
     <h2>Masuk</h2>
-    <p class="muted">Gunakan akun sesuai peran Anda.</p>
     <?php if ($error): ?><div class="flash flash-error"><?= h($error) ?></div><?php endif; ?>
     <form method="post" class="form" autocomplete="on">
       <?= csrf_field() ?>
@@ -64,19 +56,19 @@ $demo = [
       <button class="btn btn-primary btn-block" type="submit">Masuk</button>
     </form>
 
-    <div class="demo-box">
-      <div class="demo-title">Akun demo (klik untuk mengisi email)</div>
-      <?php foreach ($demo as [$role, $mail, $desc]): ?>
-        <button type="button" class="demo-item" data-email="<?= h($mail) ?>">
-          <span class="role-badge role-<?= $role ?>"><?= h(ROLE_LABELS[$role]) ?></span>
-          <span class="demo-mail"><?= h($mail) ?></span>
-          <span class="demo-desc"><?= h($desc) ?></span>
-        </button>
-      <?php endforeach; ?>
-      <div class="demo-note">Kata sandi akun demo tercantum di README.</div>
+    <div class="demo">
+      <div class="label">Akun demo</div>
+      <table class="demo-table">
+        <?php foreach ($demo as [$role, $mail, $desc]): ?>
+          <tr><td><?= h(ROLE_LABELS[$role]) ?></td><td><button type="button" class="demo-item" data-email="<?= h($mail) ?>" title="<?= h($desc) ?>"><?= h($mail) ?></button></td></tr>
+        <?php endforeach; ?>
+      </table>
+      <div class="demo-note">Klik email untuk mengisinya. Kata sandi demo ada di README.</div>
     </div>
   </section>
-</div>
+
+  <div class="auth-foot">UAS Manajemen Proyek Sistem Informasi<br>Kelompok 4 · SI Bilingual 5B · Universitas Sriwijaya</div>
+</main>
 <script>
 document.querySelectorAll('.demo-item').forEach(b => b.addEventListener('click', () => {
   document.getElementById('email').value = b.dataset.email;

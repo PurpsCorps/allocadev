@@ -25,7 +25,7 @@ include __DIR__ . '/includes/header.php';
 ?>
 <section class="kpi-grid kpi-3">
   <div class="kpi"><div class="kpi-label">Keputusan tercatat</div><div class="kpi-value"><?= $total ?></div><div class="kpi-sub"><?= $u['role'] === 'pm' ? 'oleh Anda' : 'seluruh PM' ?></div></div>
-  <div class="kpi kpi-ai"><div class="kpi-label">Memilih dari Top-3</div><div class="kpi-value"><?= $total ? round($inTop / $total * 100) : 0 ?>%</div><div class="kpi-sub"><?= $inTop ?> dari <?= $total ?> keputusan</div></div>
+  <div class="kpi"><div class="kpi-label">Memilih dari Top-3</div><div class="kpi-value"><?= $total ? round($inTop / $total * 100) : 0 ?>%</div><div class="kpi-sub"><?= $inTop ?> dari <?= $total ?> keputusan</div></div>
   <div class="kpi"><div class="kpi-label">Di luar rekomendasi</div><div class="kpi-value"><?= $total - $inTop ?></div><div class="kpi-sub">keputusan manual PM</div></div>
 </section>
 
@@ -43,7 +43,7 @@ include __DIR__ . '/includes/header.php';
         <td><b><?= h($l['project'] ?? '(proyek dihapus)') ?></b><div class="muted small"><?= h(week_label($l['week_start'])) ?> · <?= jam($l['hours']) ?> jam</div><div class="small"><?= h($l['required_skills'] ?: 'Tanpa syarat skill') ?></div></td>
         <td><ol class="rec-mini"><?php foreach ($items as $it): ?><li class="<?= (int) $it['id'] === (int) $l['chosen_engineer_id'] ? 'picked' : '' ?>"><?= h($it['name']) ?> <span class="muted">· skor <?= h($it['score']) ?> · skill <?= (int) $it['skill_match'] ?>%</span></li><?php endforeach; ?>
           <?php if (!$items): ?><li class="muted">Tidak ada kandidat</li><?php endif; ?></ol></td>
-        <td><b><?= h($l['chosen'] ?? '-') ?></b><div><?= $l['chosen_in_top3'] ? '<span class="badge badge-ai">Dari Top-3</span>' : '<span class="badge badge-muted">Pilihan manual</span>' ?></div></td>
+        <td><b><?= h($l['chosen'] ?? '-') ?></b><div><?= $l['chosen_in_top3'] ? '<span class="badge badge-info">Dari Top-3</span>' : '<span class="badge badge-muted">Pilihan manual</span>' ?></div></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

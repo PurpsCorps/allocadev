@@ -11,7 +11,7 @@ if ($eid) {
 include __DIR__ . '/header.php';
 
 if (!$engineer) {
-    echo '<div class="card empty-state"><div class="empty-icon">' . icon('users') . '</div><h2>Akun belum terhubung ke data engineer</h2>'
+    echo '<div class="card empty-state"><h2>Akun belum terhubung ke data engineer</h2>'
         . '<p>Minta Admin/HR menghubungkan akun Anda dengan profil engineer pada menu Pengguna.</p></div>';
     include __DIR__ . '/footer.php';
     return;
@@ -35,7 +35,7 @@ foreach ($st->fetchAll() as $r) {
     $byWeek[$r['week_start']] = $r;
 }
 $chart = ['labels' => [], 'data' => [], 'colors' => []];
-$colors = ['idle' => '#0284C7', 'optimal' => '#16A34A', 'near' => '#D97706', 'over' => '#DC2626'];
+$colors = ['idle' => '#2F6F9F', 'optimal' => '#2F7D4A', 'near' => '#B7791F', 'over' => '#C0392B'];
 for ($i = -7; $i <= 4; $i++) {
     $w = week_shift($ws, $i);
     $t = (float) ($byWeek[$w]['t'] ?? 0);
@@ -53,7 +53,7 @@ for ($i = -7; $i <= 4; $i++) {
 
 <section class="profile-card card">
   <div class="person lg">
-    <div class="avatar lg"><?= h(initials($engineer['name'])) ?></div>
+    
     <div>
       <h2><?= h($engineer['name']) ?></h2>
       <div class="muted"><?= h($engineer['position']) ?></div>
@@ -116,12 +116,12 @@ for ($i = -7; $i <= 4; $i++) {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 if (window.Chart) {
-  Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
   const c = <?= json_encode($chart, JSON_UNESCAPED_UNICODE) ?>;
   new Chart(document.getElementById('chartMine'), {
     data: {labels: c.labels, datasets: [
-      {type: 'bar', label: 'Jam', data: c.data, backgroundColor: c.colors, borderRadius: 4},
-      {type: 'line', label: 'Ambang batas', data: c.labels.map(() => <?= json_encode($th) ?>), borderColor: '#DC2626', borderDash: [6, 4], pointRadius: 0}
+      {type: 'bar', label: 'Jam', data: c.data, backgroundColor: c.colors},
+      {type: 'line', label: 'Ambang batas', data: c.labels.map(() => <?= json_encode($th) ?>), borderColor: '#C0392B', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5}
     ]},
     options: {maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true}}}
   });

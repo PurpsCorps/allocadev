@@ -56,7 +56,7 @@ include __DIR__ . '/includes/header.php';
     <?php foreach ($flagged as $r): $over = $r['total'] - $th; ?>
       <div class="alert-item alert-<?= $r['status']['key'] ?>">
         <div class="alert-main">
-          <div class="person"><div class="avatar sm"><?= h(initials($r['name'])) ?></div><div><b><?= h($r['name']) ?></b><div class="muted small"><?= h($r['position']) ?></div></div></div>
+          <div class="person"><div><b><?= h($r['name']) ?></b><div class="muted small"><?= h($r['position']) ?></div></div></div>
           <div class="alert-num"><b><?= jam($r['total']) ?></b> / <?= jam($th) ?> jam <?= status_badge($r['status']) ?>
             <?php if ($over > 0): ?><div class="text-over small">Kelebihan <?= jam($over) ?> jam</div><?php else: ?><div class="text-near small">Sisa <?= jam(-$over) ?> jam</div><?php endif; ?></div>
         </div>

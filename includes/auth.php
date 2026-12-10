@@ -46,7 +46,7 @@ function require_role(string ...$roles): array
         $pageTitle = 'Akses Ditolak';
         $activeMenu = '';
         include __DIR__ . '/header.php';
-        echo '<div class="card empty-state"><div class="empty-icon">' . icon('shield') . '</div>'
+        echo '<div class="card empty-state">'
             . '<h2>Akses ditolak</h2><p>Halaman ini tidak tersedia untuk peran <b>' . h(ROLE_LABELS[$u['role']]) . '</b>.</p>'
             . '<a class="btn btn-primary" href="dashboard.php">Kembali ke Dashboard</a></div>';
         include __DIR__ . '/footer.php';

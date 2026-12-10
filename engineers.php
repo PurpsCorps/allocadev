@@ -114,7 +114,7 @@ include __DIR__ . '/includes/header.php';
     <?php if (!$engineers): ?><tr><td colspan="6" class="muted center">Tidak ada engineer yang cocok dengan filter.</td></tr><?php endif; ?>
     <?php foreach ($engineers as $e): $wh = (float) $e['week_hours']; ?>
       <tr class="<?= $e['is_active'] ? '' : 'row-muted' ?>">
-        <td><div class="person"><div class="avatar sm"><?= h(initials($e['name'])) ?></div><div><b><?= h($e['name']) ?></b><div class="muted small"><?= h($e['position']) ?><?= $e['email'] ? ' · ' . h($e['email']) : '' ?></div></div></div></td>
+        <td><div class="person"><div><b><?= h($e['name']) ?></b><div class="muted small"><?= h($e['position']) ?><?= $e['email'] ? ' · ' . h($e['email']) : '' ?></div></div></div></td>
         <td><div class="tags"><?php foreach ($skillsMap[$e['id']] ?? [] as $sid => $s): ?><span class="tag<?= in_array($sid, $filterSkills) ? ' tag-hit' : '' ?>"><?= h($s) ?></span><?php endforeach; ?></div></td>
         <td><?= $e['is_active'] ? '<span class="badge badge-optimal">Aktif</span>' : '<span class="badge badge-muted">Nonaktif</span>' ?></td>
         <td class="num"><?= jam($wh) ?></td>
