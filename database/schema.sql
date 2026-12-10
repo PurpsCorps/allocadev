@@ -1,5 +1,5 @@
 -- =====================================================================
--- SIALOKASI - Sistem Alokasi Sumber Daya Multi-Proyek dan
+-- AlloCaDev - Sistem Alokasi Sumber Daya Multi-Proyek dan
 -- Perencanaan Kapasitas Kemampuan Developer
 -- Skema basis data MySQL 8 (Kelompok 4 SIBIL 5B)
 -- =====================================================================

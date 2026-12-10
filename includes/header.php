@@ -20,7 +20,7 @@ if ($u && in_array($u['role'], ['pm', 'admin', 'manajemen'], true)) {
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="dashboard.php">
-      <div class="brand-mark">SA</div>
+      <div class="brand-mark">AD</div>
       <div>
         <div class="brand-name"><?= APP_NAME ?></div>
         <div class="brand-sub">Alokasi Multi-Proyek</div>

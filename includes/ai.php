@@ -123,7 +123,7 @@ function llm_summary(array $a): ?string
     curl_close($ch);
 
     if ($res === false || $code !== 200) {
-        error_log('[SIALOKASI] AI summary gagal (HTTP ' . $code . '): ' . ($err ?: substr((string) $res, 0, 300)));
+        error_log('[AlloCaDev] AI summary gagal (HTTP ' . $code . '): ' . ($err ?: substr((string) $res, 0, 300)));
         return null;
     }
     $data = json_decode($res, true);

@@ -23,10 +23,10 @@ if (is_post()) {
 }
 
 $demo = [
-    ['pm', 'pm@sialokasi.test', 'Menyusun alokasi + rekomendasi AI'],
-    ['admin', 'admin@sialokasi.test', 'Data engineer, threshold, akun'],
-    ['engineer', 'andi@sialokasi.test', 'Beban kerja pribadi'],
-    ['manajemen', 'manajemen@sialokasi.test', 'Rekap utilisasi & laporan'],
+    ['pm', 'pm@allocadev.test', 'Menyusun alokasi + rekomendasi AI'],
+    ['admin', 'admin@allocadev.test', 'Data engineer, threshold, akun'],
+    ['engineer', 'andi@allocadev.test', 'Beban kerja pribadi'],
+    ['manajemen', 'manajemen@allocadev.test', 'Rekap utilisasi & laporan'],
 ];
 ?><!doctype html>
 <html lang="id">
@@ -40,7 +40,7 @@ $demo = [
 <body class="auth-body">
 <div class="auth-wrap">
   <section class="auth-hero">
-    <div class="brand"><div class="brand-mark">SA</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Alokasi Multi-Proyek</div></div></div>
+    <div class="brand"><div class="brand-mark">AD</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Alokasi Multi-Proyek</div></div></div>
     <h1>Satu tempat untuk alokasi developer lintas proyek.</h1>
     <p>Cegah developer overbooked dan bentrok penugasan antar-PM dengan pencatatan jam kerja terpusat, peringatan threshold, serta rekomendasi engineer berbasis AI.</p>
     <ul class="hero-points">

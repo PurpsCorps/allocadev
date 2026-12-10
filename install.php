@@ -5,7 +5,7 @@
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/helpers.php';
-session_name('SIALOKASI');
+session_name('AlloCaDev');
 session_start();
 
 $message = '';
@@ -88,7 +88,7 @@ function seed(PDO $pdo): void
     $insES = $pdo->prepare('INSERT INTO engineer_skills (engineer_id, skill_id) VALUES (?, ?)');
     foreach ($engineers as [$name, $pos, $skills, $active]) {
         $first = strtolower(strtok($name, ' '));
-        $insE->execute([$name, $pos, $first . '@sialokasi.test', $active]);
+        $insE->execute([$name, $pos, $first . '@allocadev.test', $active]);
         $id = (int) $pdo->lastInsertId();
         $eng[$first] = $id;
         foreach ($skills as $s) { $insES->execute([$id, $skill[$s]]); }
@@ -97,14 +97,14 @@ function seed(PDO $pdo): void
     // --- Pengguna (password demo: password123) ---
     $hash = password_hash('password123', PASSWORD_DEFAULT);
     $insU = $pdo->prepare('INSERT INTO users (name, email, password_hash, role, engineer_id) VALUES (?, ?, ?, ?, ?)');
-    $insU->execute(['Bima Aditya', 'pm@sialokasi.test', $hash, 'pm', null]);              $pm1 = (int) $pdo->lastInsertId();
-    $insU->execute(['Citra Maharani', 'pm2@sialokasi.test', $hash, 'pm', null]);          $pm2 = (int) $pdo->lastInsertId();
-    $insU->execute(['Rina Kartika', 'admin@sialokasi.test', $hash, 'admin', null]);
-    $insU->execute(['Direktur Operasional', 'manajemen@sialokasi.test', $hash, 'manajemen', null]);
+    $insU->execute(['Bima Aditya', 'pm@allocadev.test', $hash, 'pm', null]);              $pm1 = (int) $pdo->lastInsertId();
+    $insU->execute(['Citra Maharani', 'pm2@allocadev.test', $hash, 'pm', null]);          $pm2 = (int) $pdo->lastInsertId();
+    $insU->execute(['Rina Kartika', 'admin@allocadev.test', $hash, 'admin', null]);
+    $insU->execute(['Direktur Operasional', 'manajemen@allocadev.test', $hash, 'manajemen', null]);
     foreach ($engineers as [$name, , , $active]) {
         if (!$active) continue;
         $first = strtolower(strtok($name, ' '));
-        $insU->execute([$name, $first . '@sialokasi.test', $hash, 'engineer', $eng[$first]]);
+        $insU->execute([$name, $first . '@allocadev.test', $hash, 'engineer', $eng[$first]]);
     }
 
     // --- Proyek ---
@@ -168,7 +168,7 @@ function seed(PDO $pdo): void
 </head>
 <body class="auth-body">
 <div class="auth-card">
-  <div class="brand brand-dark"><div class="brand-mark">SA</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Instalasi database</div></div></div>
+  <div class="brand brand-dark"><div class="brand-mark">AD</div><div><div class="brand-name"><?= APP_NAME ?></div><div class="brand-sub">Instalasi database</div></div></div>
   <?php if ($message): ?><div class="flash flash-<?= $done ? 'success' : 'error' ?>"><?= h($message) ?></div><?php endif; ?>
   <?php if ($done): ?>
     <div class="flash flash-success">Database <b><?= h(DB_NAME) ?></b> berhasil dibuat beserta data awal.</div>

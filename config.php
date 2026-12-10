@@ -1,17 +1,17 @@
 <?php
 /**
- * Konfigurasi aplikasi SIALOKASI.
+ * Konfigurasi aplikasi AlloCaDev.
  * Default sudah cocok untuk Laragon (MySQL user "root" tanpa password).
  * Setiap nilai bisa ditimpa lewat environment variable dengan nama yang sama.
  */
 
-define('APP_NAME', 'SIALOKASI');
+define('APP_NAME', 'AlloCaDev');
 define('APP_FULLNAME', 'Sistem Alokasi Sumber Daya Multi-Proyek dan Perencanaan Kapasitas Developer');
 
 // --- Basis data (MySQL 8) ---
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'sialokasi');
+define('DB_NAME', getenv('DB_NAME') ?: 'allocadev');
 define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
 define('DB_SOCKET', getenv('DB_SOCKET') ?: ''); // opsional, kosongkan untuk koneksi TCP

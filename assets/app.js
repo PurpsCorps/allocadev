@@ -1,4 +1,4 @@
-// Interaksi umum SIALOKASI
+// Interaksi umum AlloCaDev
 (() => {
   // Sidebar mobile
   document.querySelectorAll('[data-sidebar-open]').forEach(b => b.addEventListener('click', () => document.body.classList.add('nav-open')));
